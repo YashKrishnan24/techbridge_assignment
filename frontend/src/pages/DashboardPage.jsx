@@ -24,7 +24,7 @@ import {
   getLastTelemetry,
   subscribeTelemetry,
 } from '../services/api';
-import { formatDate } from '../utils/format';
+import { MONTH_OPTIONS, formatDate, getMonthDateRange } from '../utils/format';
 
 export default function DashboardPage() {
   const { user, isAdmin, isReadOnly } = useAuth();
@@ -34,6 +34,7 @@ export default function DashboardPage() {
   const currentYear = new Date().getFullYear();
   const [period, setPeriod] = useState('monthly');
   const [year, setYear] = useState(currentYear);
+  const [month, setMonth] = useState(null); // null = all months of selected year
   const [scope, setScope] = useState('personal');
 
   const [data, setData] = useState(null);
@@ -63,6 +64,7 @@ export default function DashboardPage() {
           params: {
             period,
             year,
+            month: period === 'monthly' && month ? month : undefined,
             scope: isAdmin ? scope : 'personal',
           },
         });
@@ -74,7 +76,7 @@ export default function DashboardPage() {
         if (!silent) setLoading(false);
       }
     },
-    [period, year, scope, isAdmin, fetchMetrics]
+    [period, year, month, scope, isAdmin, fetchMetrics]
   );
 
   useEffect(() => {
@@ -85,7 +87,12 @@ export default function DashboardPage() {
     setBenchmarking(true);
     try {
       const res = await api.get('/analytics', {
-        params: { period, year, scope: isAdmin ? scope : 'personal' },
+        params: {
+          period,
+          year,
+          month: period === 'monthly' && month ? month : undefined,
+          scope: isAdmin ? scope : 'personal',
+        },
       });
       setData(res.data);
       const cacheInfo = res.data?.cache;
@@ -101,7 +108,7 @@ export default function DashboardPage() {
     } finally {
       setBenchmarking(false);
     }
-  }, [period, year, scope, isAdmin, fetchMetrics, push]);
+  }, [period, year, month, scope, isAdmin, fetchMetrics, push]);
 
   if (loading && !data) return <DashboardSkeleton />;
 
@@ -112,8 +119,21 @@ export default function DashboardPage() {
     savingsRate: 0,
     transactionCount: 0,
   };
-  const chartData = period === 'yearly' ? data?.yearlyTrends || [] : data?.monthlyTrends || [];
-  const xKey = period === 'yearly' ? 'year' : 'month';
+  const selectedMonthObj = period === 'monthly' && month ? MONTH_OPTIONS.find((m) => m.value === month) : null;
+  const periodLabel = period === 'yearly' ? 'All-time cumulative' : selectedMonthObj ? `${selectedMonthObj.label} ${year}` : `Across ${year}`;
+  const chartData =
+    period === 'yearly'
+      ? data?.yearlyTrends || []
+      : selectedMonthObj
+        ? data?.dailyTrends || []
+        : data?.monthlyTrends || [];
+  const xKey = period === 'yearly' ? 'year' : selectedMonthObj ? 'day' : 'month';
+  const viewAllHref = selectedMonthObj
+    ? (() => {
+        const { startDate, endDate } = getMonthDateRange(year, selectedMonthObj.value);
+        return `/transactions?startDate=${startDate}&endDate=${endDate}`;
+      })()
+    : '/transactions';
 
   return (
     <div className="space-y-6">
@@ -166,18 +186,33 @@ export default function DashboardPage() {
           </div>
 
           {period === 'monthly' && (
-            <select
-              value={year}
-              onChange={(e) => setYear(Number(e.target.value))}
-              aria-label="Year"
-              className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111824] px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
-            >
-              {(data?.availableYears || [currentYear]).map((yr) => (
-                <option key={yr} value={yr}>
-                  {yr}
-                </option>
-              ))}
-            </select>
+            <>
+              <select
+                value={month || ''}
+                onChange={(e) => setMonth(e.target.value ? Number(e.target.value) : null)}
+                aria-label="Month"
+                className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111824] px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+              >
+                <option value="">All Months</option>
+                {MONTH_OPTIONS.map((m) => (
+                  <option key={m.value} value={m.value}>
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={year}
+                onChange={(e) => setYear(Number(e.target.value))}
+                aria-label="Year"
+                className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111824] px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+              >
+                {(data?.availableYears || [currentYear]).map((yr) => (
+                  <option key={yr} value={yr}>
+                    {yr}
+                  </option>
+                ))}
+              </select>
+            </>
           )}
         </div>
       </div>
@@ -193,7 +228,7 @@ export default function DashboardPage() {
         <KpiCard
           title="Net Balance"
           value={formatCurrency(summary.balance)}
-          subtitle={period === 'yearly' ? 'All-time cumulative' : `Across ${year}`}
+          subtitle={periodLabel}
           icon={Wallet}
           accent="indigo"
           trend={{
@@ -230,14 +265,24 @@ export default function DashboardPage() {
           <SpendingLineChart
             data={chartData}
             xKey={xKey}
-            title={period === 'yearly' ? 'Yearly Cash Flow Trends' : `Monthly Trends (${year})`}
-            subtitle="Income, expenses, and net savings trajectory"
+            title={
+              period === 'yearly'
+                ? 'Yearly Cash Flow Trends'
+                : selectedMonthObj
+                  ? `Daily Trends — ${selectedMonthObj.label} ${year}`
+                  : `Monthly Trends (${year})`
+            }
+            subtitle={
+              selectedMonthObj
+                ? 'Day-by-day income, expenses, and net flow'
+                : 'Income, expenses, and net savings trajectory'
+            }
           />
         </div>
         <CategoryPieChart
           data={data?.expenseByCategory || []}
           title="Category Distribution"
-          subtitle="Share of total expenses"
+          subtitle={selectedMonthObj ? `Expenses in ${selectedMonthObj.label} ${year}` : 'Share of total expenses'}
         />
       </div>
 
@@ -247,7 +292,13 @@ export default function DashboardPage() {
           <IncomeExpenseBarChart
             data={chartData}
             xKey={xKey}
-            title={period === 'yearly' ? 'Yearly Income vs Expenses' : `Income vs Expenses (${year})`}
+            title={
+              period === 'yearly'
+                ? 'Yearly Income vs Expenses'
+                : selectedMonthObj
+                  ? `Daily Income vs Expenses — ${selectedMonthObj.label} ${year}`
+                  : `Income vs Expenses (${year})`
+            }
             subtitle="Direct inflow and outflow comparison"
           />
         </div>
@@ -255,11 +306,13 @@ export default function DashboardPage() {
         <div className="card p-5 flex flex-col">
           <div className="mb-3 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Recent Activity</h3>
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {selectedMonthObj ? `${selectedMonthObj.short} ${year} Activity` : 'Recent Activity'}
+              </h3>
               <p className="text-xs text-slate-400">Latest entries</p>
             </div>
             <Link
-              to="/transactions"
+              to={viewAllHref}
               className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
             >
               View all <ArrowRight className="h-3 w-3" />

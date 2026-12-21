@@ -34,6 +34,30 @@ export function roleBadgeStyles(role) {
   }
 }
 
+export const MONTH_OPTIONS = [
+  { value: 1, label: 'January', short: 'Jan' },
+  { value: 2, label: 'February', short: 'Feb' },
+  { value: 3, label: 'March', short: 'Mar' },
+  { value: 4, label: 'April', short: 'Apr' },
+  { value: 5, label: 'May', short: 'May' },
+  { value: 6, label: 'June', short: 'Jun' },
+  { value: 7, label: 'July', short: 'Jul' },
+  { value: 8, label: 'August', short: 'Aug' },
+  { value: 9, label: 'September', short: 'Sep' },
+  { value: 10, label: 'October', short: 'Oct' },
+  { value: 11, label: 'November', short: 'Nov' },
+  { value: 12, label: 'December', short: 'Dec' },
+];
+
+export function getMonthDateRange(year, month) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const lastDay = new Date(year, month, 0).getDate();
+  return {
+    startDate: `${year}-${pad(month)}-01`,
+    endDate: `${year}-${pad(month)}-${pad(lastDay)}`,
+  };
+}
+
 export function exportTransactionsToCsv(rows, filename = 'ledgerly-transactions.csv') {
   const headers = ['Date', 'Description', 'Category', 'Type', 'Amount', 'Notes'];
   const escape = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;

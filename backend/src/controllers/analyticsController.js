@@ -17,9 +17,17 @@ export async function getAnalytics(req, res, next) {
     const currentYear = new Date().getFullYear();
     const year = Math.min(2100, Math.max(2000, Number.parseInt(req.query.year, 10) || currentYear));
 
+    // Optional single-month deep dive (1-12) when period === 'monthly'
+    const rawMonth = Number.parseInt(req.query.month, 10);
+    const month =
+      period === 'monthly' && Number.isInteger(rawMonth) && rawMonth >= 1 && rawMonth <= 12
+        ? rawMonth
+        : null;
+
+    const monthKey = month ? `:m${month}` : ':mall';
     const cacheKey = scopeAll
-      ? `analytics:scope:all:${period}:${year}`
-      : `analytics:user:${req.user.id}:${period}:${year}`;
+      ? `analytics:scope:all:${period}:${year}${period === 'monthly' ? monthKey : ''}`
+      : `analytics:user:${req.user.id}:${period}:${year}${period === 'monthly' ? monthKey : ''}`;
 
     const cached = await cacheGet(cacheKey);
     if (cached) {
@@ -53,8 +61,13 @@ export async function getAnalytics(req, res, next) {
       : `WHERE t.user_id = $1 AND EXTRACT(YEAR FROM t.transaction_date) = $2`;
     const yearParams = scopeAll ? [year] : [req.user.id, year];
 
-    const summaryCondition = period === 'yearly' ? userFilter : yearCondition;
-    const summaryParams = period === 'yearly' ? userParams : yearParams;
+    const monthCondition = scopeAll
+      ? `WHERE EXTRACT(YEAR FROM t.transaction_date) = $1 AND EXTRACT(MONTH FROM t.transaction_date) = $2`
+      : `WHERE t.user_id = $1 AND EXTRACT(YEAR FROM t.transaction_date) = $2 AND EXTRACT(MONTH FROM t.transaction_date) = $3`;
+    const monthParams = scopeAll ? [year, month] : [req.user.id, year, month];
+
+    const summaryCondition = period === 'yearly' ? userFilter : month ? monthCondition : yearCondition;
+    const summaryParams = period === 'yearly' ? userParams : month ? monthParams : yearParams;
 
     // 1. Summary KPIs
     const summaryRes = await query(
@@ -113,7 +126,7 @@ export async function getAnalytics(req, res, next) {
         percentage: totalIncome > 0 ? Number(((r.total / totalIncome) * 100).toFixed(1)) : 0,
       }));
 
-    // 3. Monthly trends for selected year (always full 12 months)
+    // 3. Monthly trends for selected year (always full 12 months for context)
     const monthlyRes = await query(
       `SELECT
         EXTRACT(MONTH FROM t.transaction_date)::int AS month,
@@ -140,6 +153,37 @@ export async function getAnalytics(req, res, next) {
       };
     });
 
+    // 3b. Daily trends when a specific month is selected
+    let dailyTrends = [];
+    if (month) {
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const dailyRes = await query(
+        `SELECT
+          EXTRACT(DAY FROM t.transaction_date)::int AS day,
+          COALESCE(SUM(CASE WHEN t.type = 'income' THEN t.amount ELSE 0 END), 0)::float AS income,
+          COALESCE(SUM(CASE WHEN t.type = 'expense' THEN t.amount ELSE 0 END), 0)::float AS expense
+         FROM transactions t
+         ${monthCondition}
+         GROUP BY day
+         ORDER BY day ASC`,
+        monthParams
+      );
+      const dailyMap = new Map(dailyRes.rows.map((r) => [r.day, r]));
+      dailyTrends = Array.from({ length: daysInMonth }, (_, i) => {
+        const d = i + 1;
+        const row = dailyMap.get(d);
+        const income = Number((row?.income || 0).toFixed(2));
+        const expense = Number((row?.expense || 0).toFixed(2));
+        return {
+          day: String(d),
+          dayIndex: d,
+          income,
+          expense,
+          net: Number((income - expense).toFixed(2)),
+        };
+      });
+    }
+
     // 4. Yearly overview across all years present
     const yearlyRes = await query(
       `SELECT
@@ -164,12 +208,11 @@ export async function getAnalytics(req, res, next) {
       };
     });
 
-    // Available years for dropdown
     const availableYears = yearlyRes.rows.map((r) => r.year);
     if (!availableYears.includes(currentYear)) availableYears.push(currentYear);
     availableYears.sort((a, b) => b - a);
 
-    // 5. Recent transactions preview (top 6)
+    // 5. Recent transactions preview (scoped to selected period/year/month)
     const recentRes = await query(
       `SELECT
         t.id, t.type, t.amount::float AS amount, t.description,
@@ -178,16 +221,17 @@ export async function getAnalytics(req, res, next) {
        FROM transactions t
        LEFT JOIN categories c ON c.id = t.category_id
        LEFT JOIN users u ON u.id = t.user_id
-       ${userFilter}
+       ${summaryCondition}
        ORDER BY t.transaction_date DESC, t.created_at DESC
        LIMIT 6`,
-      userParams
+      summaryParams
     );
 
     const payload = {
       scope: scopeAll ? 'all' : 'personal',
       period,
       year,
+      month,
       availableYears,
       summary: {
         totalIncome,
@@ -199,6 +243,7 @@ export async function getAnalytics(req, res, next) {
         avgIncome: Number(s.avg_income.toFixed(2)),
       },
       monthlyTrends,
+      dailyTrends,
       yearlyTrends,
       expenseByCategory,
       incomeByCategory,
@@ -233,4 +278,3 @@ export async function getAnalytics(req, res, next) {
     return next(err);
   }
 }
-

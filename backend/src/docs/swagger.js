@@ -251,6 +251,7 @@ export const swaggerSpec = {
         parameters: [
           { name: 'period', in: 'query', schema: { type: 'string', enum: ['monthly', 'yearly'], default: 'monthly' } },
           { name: 'year', in: 'query', schema: { type: 'integer', example: 2026 } },
+          { name: 'month', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 12, example: 12 }, description: 'Optional month (1-12) for single-month deep-dive analytics & daily trends' },
           { name: 'scope', in: 'query', schema: { type: 'string', enum: ['personal', 'all'] } },
         ],
         responses: {

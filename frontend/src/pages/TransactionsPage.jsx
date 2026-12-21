@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowLeftRight,
   Download,
@@ -27,6 +28,9 @@ export default function TransactionsPage() {
   const { canEdit, isAdmin, isReadOnly } = useAuth();
   const { formatCurrency } = useTheme();
   const { push } = useToast();
+  const [searchParams] = useSearchParams();
+  const initialStart = searchParams.get('startDate') || '';
+  const initialEnd = searchParams.get('endDate') || '';
 
   const [transactions, setTransactions] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -42,10 +46,10 @@ export default function TransactionsPage() {
   const [categoryFilter, setCategoryFilter] = useState('');
   const [sortBy, setSortBy] = useState('date');
   const [sortOrder, setSortOrder] = useState('desc');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [startDate, setStartDate] = useState(initialStart);
+  const [endDate, setEndDate] = useState(initialEnd);
   const [scope, setScope] = useState('personal');
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(Boolean(initialStart || initialEnd));
 
   // Modals
   const [modalOpen, setModalOpen] = useState(false);
