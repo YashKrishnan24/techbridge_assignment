@@ -45,11 +45,11 @@ export default function RegisterPage() {
 
       <div className="w-full max-w-sm card p-7 space-y-6 animate-slide-up">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4">
-              <path d="M4 17l5-5 4 4 7-9" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
+          <img
+            src="/logo.png"
+            alt="Ledgerly"
+            className="h-9 w-9 rounded-xl object-cover shadow-sm ring-1 ring-slate-200/70 dark:ring-white/10"
+          />
           <span className="text-base font-semibold text-slate-900 dark:text-white">Ledgerly</span>
         </div>
 

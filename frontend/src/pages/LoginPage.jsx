@@ -49,12 +49,11 @@ export default function LoginPage() {
         <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-indigo-500/15 blur-3xl" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white shadow-lg">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <path d="M4 17l5-5 4 4 7-9" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M16 7h4v4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
+          <img
+            src="/logo.png"
+            alt="Ledgerly"
+            className="h-10 w-10 rounded-xl object-cover shadow-lg ring-1 ring-white/15"
+          />
           <span className="text-lg font-semibold tracking-tight">Ledgerly</span>
         </div>
 
@@ -102,11 +101,11 @@ export default function LoginPage() {
 
         <div className="w-full max-w-sm space-y-6 animate-slide-up">
           <div className="lg:hidden flex items-center gap-2.5 mb-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4">
-                <path d="M4 17l5-5 4 4 7-9" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
+            <img
+              src="/logo.png"
+              alt="Ledgerly"
+              className="h-9 w-9 rounded-xl object-cover shadow-sm ring-1 ring-slate-200/70 dark:ring-white/10"
+            />
             <span className="text-base font-semibold text-slate-900 dark:text-white">Ledgerly</span>
           </div>
 
