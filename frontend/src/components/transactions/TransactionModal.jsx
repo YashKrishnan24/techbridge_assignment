@@ -138,7 +138,7 @@ export function TransactionModal({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
-              Amount (USD base)
+              Amount (INR ₹)
             </label>
             <input
               type="number"
@@ -173,7 +173,7 @@ export function TransactionModal({
             type="text"
             required
             maxLength={255}
-            placeholder={form.type === 'income' ? 'e.g. Monthly Salary' : 'e.g. Whole Foods Market'}
+            placeholder={form.type === 'income' ? 'e.g. Monthly Salary Credit' : 'e.g. BigBasket Groceries'}
             value={form.description}
             onChange={(e) => handleFieldChange('description', e.target.value)}
             className="input-field"

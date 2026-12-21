@@ -60,7 +60,7 @@ export default function LoginPage() {
 
         <div className="relative z-10 max-w-md space-y-6">
           <h1 className="text-4xl font-semibold tracking-tight leading-tight">
-            Clarity for every dollar you earn and spend.
+            Clarity for every rupee you earn and spend.
           </h1>
           <p className="text-sm leading-relaxed text-slate-400">
             A minimalist personal finance workspace backed by PostgreSQL, Redis caching, JWT
