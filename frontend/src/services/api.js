@@ -1,6 +1,14 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+function resolveApiBaseUrl() {
+  const raw = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return '/api';
+  if (raw.startsWith('/')) return raw;
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  return withProtocol.endsWith('/api') ? withProtocol : `${withProtocol}/api`;
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 export const TOKEN_KEY = 'fintrack_jwt_token';
 

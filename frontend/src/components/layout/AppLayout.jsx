@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { API_BASE_URL } from '../../services/api';
 import { getInitials, roleBadgeStyles } from '../../utils/format';
 
 export function AppLayout() {
@@ -94,8 +95,8 @@ export function AppLayout() {
         <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80">
           <a
             href={
-              import.meta.env.VITE_API_URL
-                ? `${import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '')}/api-docs`
+              API_BASE_URL.startsWith('http')
+                ? `${API_BASE_URL.replace(/\/api\/?$/, '')}/api-docs`
                 : '/api-docs'
             }
             target="_blank"
