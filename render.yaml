@@ -1,7 +1,6 @@
 databases:
   - name: fintrack-db
     databaseName: finance_tracker
-    user: postgres
     plan: free
 
 services:
