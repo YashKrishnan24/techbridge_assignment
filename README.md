@@ -6,6 +6,15 @@ Designed to satisfy every requirement of the *Full Stack Personal Finance Tracke
 
 ---
 
+## Live Demo
+
+- **Frontend App:** https://fintrack-web-vdse.onrender.com
+- **Backend API:** https://fintrack-api-8g0c.onrender.com
+- **Swagger / OpenAPI Docs:** https://fintrack-api-8g0c.onrender.com/api-docs
+- **Health Check:** https://fintrack-api-8g0c.onrender.com/api/health
+
+> *Hosted on Render Free Tier — the first request after 15 minutes of inactivity may take ~30–50s to wake up.*
+
 ## Demo Credentials
 
 After running `npm run seed` in `backend/`:

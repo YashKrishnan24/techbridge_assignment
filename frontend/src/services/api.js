@@ -4,7 +4,12 @@ function resolveApiBaseUrl() {
   const raw = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
   if (!raw) return '/api';
   if (raw.startsWith('/')) return raw;
-  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  let host = raw;
+  // Render Blueprint `fromService.property: host` returns the bare service slug (e.g. "fintrack-api-8g0c")
+  if (!/^https?:\/\//i.test(host) && !host.includes('.') && !host.includes(':')) {
+    host = `${host}.onrender.com`;
+  }
+  const withProtocol = /^https?:\/\//i.test(host) ? host : `https://${host}`;
   return withProtocol.endsWith('/api') ? withProtocol : `${withProtocol}/api`;
 }
 
