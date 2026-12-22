@@ -39,7 +39,7 @@ export function AppLayout() {
           ? 'Analytics'
           : location.pathname.startsWith('/users')
             ? 'Users & Administration'
-            : 'Ledgerly';
+            : 'FinTrack';
 
   const SidebarContent = (
     <div className="flex h-full flex-col justify-between p-4">
@@ -49,12 +49,12 @@ export function AppLayout() {
           <div className="flex items-center gap-2.5">
             <img
               src="/logo.png"
-              alt="Ledgerly"
+              alt="FinTrack"
               className="h-9 w-9 rounded-xl object-cover shadow-sm ring-1 ring-slate-200/70 dark:ring-white/10"
             />
             <div>
               <span className="block text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
-                Ledgerly
+                FinTrack
               </span>
               <span className="block text-[11px] text-slate-400">Personal Finance</span>
             </div>

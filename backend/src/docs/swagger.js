@@ -1,7 +1,7 @@
 export const swaggerSpec = {
   openapi: '3.0.3',
   info: {
-    title: 'Ledgerly — Personal Finance Tracker API',
+    title: 'FinTrack — Personal Finance Tracker API',
     version: '1.0.0',
     description:
       'REST API for the Full Stack Personal Finance Tracker assignment featuring JWT authentication, Role-Based Access Control (admin, user, read-only), PostgreSQL persistence, Redis caching (15m analytics, 1h categories), endpoint-specific rate limiting, and XSS/SQLi protection.',
@@ -31,7 +31,7 @@ export const swaggerSpec = {
         properties: {
           id: { type: 'string', format: 'uuid' },
           name: { type: 'string', example: 'Alex Morgan' },
-          email: { type: 'string', format: 'email', example: 'user@ledgerly.app' },
+          email: { type: 'string', format: 'email', example: 'user@fintrack.app' },
           role: { type: 'string', enum: ['admin', 'user', 'read-only'] },
           created_at: { type: 'string', format: 'date-time' },
         },
@@ -121,7 +121,7 @@ export const swaggerSpec = {
                 type: 'object',
                 required: ['email', 'password'],
                 properties: {
-                  email: { type: 'string', format: 'email', example: 'user@ledgerly.app' },
+                  email: { type: 'string', format: 'email', example: 'user@fintrack.app' },
                   password: { type: 'string', example: 'User@123' },
                 },
               },
@@ -242,6 +242,19 @@ export const swaggerSpec = {
         },
       },
     },
+    '/api/categories/{id}': {
+      delete: {
+        tags: ['Categories'],
+        security: [{ bearerAuth: [] }],
+        summary: 'Delete a category (admin only)',
+        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }],
+        responses: {
+          '200': { description: 'Category deleted and cache invalidated' },
+          '403': { description: 'Admin role required' },
+          '404': { description: 'Not found' },
+        },
+      },
+    },
     '/api/analytics': {
       get: {
         tags: ['Analytics'],
@@ -278,6 +291,20 @@ export const swaggerSpec = {
         summary: 'Change a user role (admin only)',
         parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }],
         responses: { '200': { description: 'Updated user' }, '403': { description: 'Admin role required' } },
+      },
+    },
+    '/api/users/{id}': {
+      delete: {
+        tags: ['Users (Admin)'],
+        security: [{ bearerAuth: [] }],
+        summary: 'Delete a user account and invalidate analytics cache (admin only)',
+        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }],
+        responses: {
+          '200': { description: 'User deleted' },
+          '400': { description: 'Cannot delete own active account' },
+          '403': { description: 'Admin role required' },
+          '404': { description: 'Not found' },
+        },
       },
     },
     '/api/metrics/cache': {

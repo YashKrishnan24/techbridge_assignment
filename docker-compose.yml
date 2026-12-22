@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: ledgerly-postgres
+    container_name: fintrack-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
@@ -20,7 +20,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: ledgerly-redis
+    container_name: fintrack-redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     ports:

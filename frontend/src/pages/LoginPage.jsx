@@ -5,9 +5,9 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 
 const DEMO_ACCOUNTS = [
-  { label: 'Admin', email: 'admin@ledgerly.app', pass: 'Admin@123', badge: 'Full Access', color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/12 border-indigo-200/80 dark:border-indigo-500/25' },
-  { label: 'User', email: 'user@ledgerly.app', pass: 'User@123', badge: 'CRUD Own Data', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/12 border-emerald-200/80 dark:border-emerald-500/25' },
-  { label: 'Read-only', email: 'viewer@ledgerly.app', pass: 'Viewer@123', badge: 'View Only', color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/12 border-amber-200/80 dark:border-amber-500/25' },
+  { label: 'Admin', email: 'admin@fintrack.app', pass: 'Admin@123', badge: 'Full Access', color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/12 border-indigo-200/80 dark:border-indigo-500/25' },
+  { label: 'User', email: 'user@fintrack.app', pass: 'User@123', badge: 'CRUD Own Data', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/12 border-emerald-200/80 dark:border-emerald-500/25' },
+  { label: 'Read-only', email: 'viewer@fintrack.app', pass: 'Viewer@123', badge: 'View Only', color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/12 border-amber-200/80 dark:border-amber-500/25' },
 ];
 
 export default function LoginPage() {
@@ -51,10 +51,10 @@ export default function LoginPage() {
         <div className="relative z-10 flex items-center gap-3">
           <img
             src="/logo.png"
-            alt="Ledgerly"
+            alt="FinTrack"
             className="h-10 w-10 rounded-xl object-cover shadow-lg ring-1 ring-white/15"
           />
-          <span className="text-lg font-semibold tracking-tight">Ledgerly</span>
+          <span className="text-lg font-semibold tracking-tight">FinTrack</span>
         </div>
 
         <div className="relative z-10 max-w-md space-y-6">
@@ -103,10 +103,10 @@ export default function LoginPage() {
           <div className="lg:hidden flex items-center gap-2.5 mb-2">
             <img
               src="/logo.png"
-              alt="Ledgerly"
+              alt="FinTrack"
               className="h-9 w-9 rounded-xl object-cover shadow-sm ring-1 ring-slate-200/70 dark:ring-white/10"
             />
-            <span className="text-base font-semibold text-slate-900 dark:text-white">Ledgerly</span>
+            <span className="text-base font-semibold text-slate-900 dark:text-white">FinTrack</span>
           </div>
 
           <div>
@@ -193,7 +193,7 @@ export default function LoginPage() {
           </div>
 
           <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-            New to Ledgerly?{' '}
+            New to FinTrack?{' '}
             <Link to="/register" className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
               Create an account
             </Link>

@@ -1,4 +1,4 @@
--- Personal Finance Tracker (Ledgerly) Schema
+-- Personal Finance Tracker (FinTrack) Schema
 -- PostgreSQL 16+
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";

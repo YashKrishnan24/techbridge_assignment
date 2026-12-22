@@ -1,5 +1,5 @@
 {
-  "name": "ledgerly-backend",
+  "name": "fintrack-backend",
   "version": "1.0.0",
   "description": "Personal Finance Tracker REST API with Express, PostgreSQL, Redis, JWT & RBAC",
   "type": "module",

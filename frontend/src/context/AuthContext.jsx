@@ -16,8 +16,8 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const handleUnauthorized = () => logout();
-    window.addEventListener('ledgerly:unauthorized', handleUnauthorized);
-    return () => window.removeEventListener('ledgerly:unauthorized', handleUnauthorized);
+    window.addEventListener('fintrack:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('fintrack:unauthorized', handleUnauthorized);
   }, [logout]);
 
   useEffect(() => {

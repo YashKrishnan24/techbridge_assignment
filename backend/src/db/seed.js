@@ -2,9 +2,9 @@ import bcrypt from 'bcryptjs';
 import { initDatabase, pool, query } from '../config/db.js';
 
 const DEMO_USERS = [
-  { name: 'Priya Sharma', email: 'admin@ledgerly.app', password: 'Admin@123', role: 'admin' },
-  { name: 'Rohan Deshmukh', email: 'user@ledgerly.app', password: 'User@123', role: 'user' },
-  { name: 'Ananya Nair', email: 'viewer@ledgerly.app', password: 'Viewer@123', role: 'read-only' },
+  { name: 'Priya Sharma', email: 'admin@fintrack.app', password: 'Admin@123', role: 'admin' },
+  { name: 'Rohan Deshmukh', email: 'user@fintrack.app', password: 'User@123', role: 'user' },
+  { name: 'Ananya Nair', email: 'viewer@fintrack.app', password: 'Viewer@123', role: 'read-only' },
 ];
 
 const CATEGORIES = [
@@ -295,21 +295,21 @@ async function seed() {
   // 3. Seed realistic INR transactions
   const configs = [
     {
-      email: 'user@ledgerly.app',
+      email: 'user@fintrack.app',
       monthsBack: 18,
       dailyScale: 26,
       salaryRange: [82000, 92000],
       rentRange: [22000, 25000],
     },
     {
-      email: 'viewer@ledgerly.app',
+      email: 'viewer@fintrack.app',
       monthsBack: 12,
       dailyScale: 10,
       salaryRange: [54000, 62000],
       rentRange: [15000, 17500],
     },
     {
-      email: 'admin@ledgerly.app',
+      email: 'admin@fintrack.app',
       monthsBack: 12,
       dailyScale: 7,
       salaryRange: [125000, 145000],
@@ -345,9 +345,9 @@ async function seed() {
   }
 
   console.log('\n[Seed] Complete! Demo credentials (INR ₹):');
-  console.log('  Admin:     admin@ledgerly.app  / Admin@123   (Priya Sharma)');
-  console.log('  User:      user@ledgerly.app   / User@123    (Rohan Deshmukh)');
-  console.log('  Read-only: viewer@ledgerly.app / Viewer@123  (Ananya Nair)');
+  console.log('  Admin:     admin@fintrack.app  / Admin@123   (Priya Sharma)');
+  console.log('  User:      user@fintrack.app   / User@123    (Rohan Deshmukh)');
+  console.log('  Read-only: viewer@fintrack.app / Viewer@123  (Ananya Nair)');
 }
 
 seed()

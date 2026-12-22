@@ -51,7 +51,7 @@ app.use(sanitizeInput);
 
 // Swagger / OpenAPI Documentation
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
-  customSiteTitle: 'Ledgerly API Docs',
+  customSiteTitle: 'FinTrack API Docs',
 }));
 app.get('/api-docs.json', (_req, res) => res.json(swaggerSpec));
 
@@ -101,7 +101,7 @@ async function bootstrap() {
   initRedis().catch(() => {});
 
   app.listen(env.port, () => {
-    console.log(`\n🚀 Ledgerly API running on http://localhost:${env.port}`);
+    console.log(`\n🚀 FinTrack API running on http://localhost:${env.port}`);
     console.log(`📚 Swagger Docs: http://localhost:${env.port}/api-docs`);
     console.log(`❤️  Health Check: http://localhost:${env.port}/api/health\n`);
   });

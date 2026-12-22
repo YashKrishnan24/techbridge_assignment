@@ -58,7 +58,7 @@ export function getMonthDateRange(year, month) {
   };
 }
 
-export function exportTransactionsToCsv(rows, filename = 'ledgerly-transactions.csv') {
+export function exportTransactionsToCsv(rows, filename = 'fintrack-transactions.csv') {
   const headers = ['Date', 'Description', 'Category', 'Type', 'Amount', 'Notes'];
   const escape = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
   const csv = [

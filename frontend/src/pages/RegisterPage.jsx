@@ -47,10 +47,10 @@ export default function RegisterPage() {
         <div className="flex items-center gap-2.5">
           <img
             src="/logo.png"
-            alt="Ledgerly"
+            alt="FinTrack"
             className="h-9 w-9 rounded-xl object-cover shadow-sm ring-1 ring-slate-200/70 dark:ring-white/10"
           />
-          <span className="text-base font-semibold text-slate-900 dark:text-white">Ledgerly</span>
+          <span className="text-base font-semibold text-slate-900 dark:text-white">FinTrack</span>
         </div>
 
         <div>

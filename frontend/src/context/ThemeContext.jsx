@@ -2,8 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 const ThemeContext = createContext(null);
 
-const THEME_KEY = 'ledgerly_theme';
-const CURRENCY_KEY = 'ledgerly_currency_v2';
+const THEME_KEY = 'fintrack_theme';
+const CURRENCY_KEY = 'fintrack_currency_v2';
 
 // INR is the base database currency (rate = 1)
 export const CURRENCIES = [

@@ -1,4 +1,4 @@
-# Ledgerly — Full Stack Personal Finance Tracker
+# FinTrack — Full Stack Personal Finance Tracker
 
 A clean, minimalist personal finance tracker built with **React 18**, **Node.js / Express**, **PostgreSQL**, **Redis**, and **Recharts**.
 
@@ -12,9 +12,9 @@ After running `npm run seed` in `backend/`:
 
 | Role | Email | Password | Permissions |
 | :--- | :--- | :--- | :--- |
-| **admin** | `admin@ledgerly.app` | `Admin@123` | Full access — manage users, roles, global analytics, all transactions, Redis cache flush |
-| **user** | `user@ledgerly.app` | `User@123` | CRUD on own transactions, view own analytics (~520 seeded rows to showcase virtual scrolling) |
-| **read-only** | `viewer@ledgerly.app` | `Viewer@123` | View own transactions, details & analytics only — add/edit/delete disabled in UI & blocked with `403` on API |
+| **admin** | `admin@fintrack.app` | `Admin@123` | Priya Sharma — Full access: manage users, roles, global analytics, all transactions, Redis cache flush |
+| **user** | `user@fintrack.app` | `User@123` | Rohan Deshmukh — CRUD on own transactions, view own analytics (582 seeded INR rows to showcase virtual scrolling) |
+| **read-only** | `viewer@fintrack.app` | `Viewer@123` | Ananya Nair — View own transactions, details & analytics only — add/edit/delete disabled in UI & blocked with `403` on API |
 
 ---
 
@@ -69,7 +69,7 @@ docker compose up -d
 cd backend
 cp .env.example .env
 npm install
-npm run seed          # Seeds demo accounts, 12 categories & ~800 realistic transactions
+npm run seed          # Seeds demo accounts, 12 categories & 930 realistic INR transactions (use -- --reset to re-seed)
 npm run dev           # Starts API at http://localhost:5000
 ```
 

@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
-export const TOKEN_KEY = 'ledgerly_jwt_token';
+export const TOKEN_KEY = 'fintrack_jwt_token';
 
 // Lightweight subscriber bus so any component (like CacheMetricsCard) sees live X-Cache headers
 const cacheListeners = new Set();
@@ -61,7 +61,7 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401 && !error.config?.url?.includes('/auth/login')) {
       localStorage.removeItem(TOKEN_KEY);
-      window.dispatchEvent(new CustomEvent('ledgerly:unauthorized'));
+      window.dispatchEvent(new CustomEvent('fintrack:unauthorized'));
     }
     return Promise.reject(error);
   }
