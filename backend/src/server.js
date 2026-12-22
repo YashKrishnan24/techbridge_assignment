@@ -55,6 +55,16 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
 }));
 app.get('/api-docs.json', (_req, res) => res.json(swaggerSpec));
 
+// Root welcome route
+app.get('/', (_req, res) => {
+  res.json({
+    name: 'FinTrack API',
+    status: 'running',
+    health: '/api/health',
+    docs: '/api-docs',
+  });
+});
+
 // Health endpoint
 app.get('/api/health', async (_req, res) => {
   let dbOk = false;

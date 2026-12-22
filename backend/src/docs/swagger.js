@@ -7,7 +7,7 @@ export const swaggerSpec = {
       'REST API for the Full Stack Personal Finance Tracker assignment featuring JWT authentication, Role-Based Access Control (admin, user, read-only), PostgreSQL persistence, Redis caching (15m analytics, 1h categories), endpoint-specific rate limiting, and XSS/SQLi protection.',
   },
   servers: [
-    { url: 'http://localhost:5000', description: 'Local Development Server' },
+    { url: '/', description: 'Current Server (Local or Deployed)' },
   ],
   tags: [
     { name: 'Auth', description: 'Registration, login, and profile (5 req / 15 min on login & register)' },

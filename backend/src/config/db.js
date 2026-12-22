@@ -6,11 +6,17 @@ import { env } from './env.js';
 
 const { Pool } = pg;
 
+const needsSsl =
+  env.databaseUrl.includes('sslmode=require') ||
+  env.nodeEnv === 'production' ||
+  (!env.databaseUrl.includes('localhost') && !env.databaseUrl.includes('127.0.0.1'));
+
 export const pool = new Pool({
   connectionString: env.databaseUrl,
+  ssl: needsSsl ? { rejectUnauthorized: false } : false,
   max: 20,
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
+  connectionTimeoutMillis: 10000,
 });
 
 pool.on('error', (err) => {

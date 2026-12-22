@@ -9,14 +9,17 @@ export async function initRedis() {
   if (connectAttempted && client) return client;
   connectAttempted = true;
 
+  const useTls = env.redisUrl.startsWith('rediss://');
+
   client = createClient({
     url: env.redisUrl,
     socket: {
+      ...(useTls ? { tls: true } : {}),
       reconnectStrategy(retries) {
         if (retries > 5) return false;
         return Math.min(retries * 300, 2000);
       },
-      connectTimeout: 3000,
+      connectTimeout: 5000,
     },
   });
 
